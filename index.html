@@ -41,35 +41,16 @@
         linear-gradient(180deg, #0d0709 0%, var(--bg-deep) 45%, #140a0d 100%);
     }
 
-    .viewport {
-      position: fixed;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-    }
-
-    .app {
-      position: relative;
-      width: 820px;
-      height: 760px;
-      transform-origin: center center;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse 70% 55% at 50% 52%, rgba(92, 28, 44, 0.55), transparent 68%),
-        radial-gradient(ellipse 40% 30% at 50% 80%, rgba(42, 70, 44, 0.18), transparent 70%),
-        linear-gradient(180deg, #0d0709 0%, #12090c 45%, #140a0d 100%);
-    }
-
     .scene {
-      position: absolute;
-      inset: 0;
+      position: relative;
       z-index: 2;
+      width: min(100vw, 820px);
+      height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      padding-bottom: 32px;
+      padding-bottom: clamp(16px, 3vh, 36px);
       overflow: hidden;
     }
 
@@ -142,7 +123,7 @@
     .caption-decor span:last-child:not(.heart) { animation-delay: 0.8s; }
 
     .caption h1 {
-      font-size: 3.4rem;
+      font-size: clamp(2rem, 6vw, 3.8rem);
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -182,15 +163,15 @@
     }
 
     .vignette {
-      position: absolute;
+      position: fixed;
       inset: 0;
-      z-index: 3;
+      z-index: 1;
       pointer-events: none;
       background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 35%, rgba(8, 4, 5, 0.55) 100%);
     }
 
     .gate {
-      position: absolute;
+      position: fixed;
       inset: 0;
       z-index: 20;
       display: grid;
@@ -210,7 +191,7 @@
 
     .gate-card {
       text-align: center;
-      padding: 40px 44px;
+      padding: clamp(28px, 5vw, 44px) clamp(24px, 5vw, 48px);
       border-radius: 28px;
       background: linear-gradient(180deg, rgba(255, 236, 241, 0.08), rgba(255, 236, 241, 0.03));
       border: 1px solid rgba(242, 160, 179, 0.18);
@@ -230,7 +211,7 @@
     }
 
     .gate-title {
-      font-size: 2rem;
+      font-size: clamp(1.6rem, 4.5vw, 2.2rem);
       font-weight: 400;
       letter-spacing: 0.06em;
       margin-bottom: 8px;
@@ -445,7 +426,6 @@
       const gate = document.getElementById('gate');
       const enterBtn = document.getElementById('enterBtn');
       const scene = document.getElementById('scene');
-      const app = document.getElementById('app');
 
       let W = 0, H = 0, dpr = 1;
       let t0 = 0;
@@ -463,11 +443,6 @@
       }
 
       function resize() {
-        const baseW = 820, baseH = 760;
-        const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
-        const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-        const scale = Math.min(vw / baseW, vh / baseH);
-        app.style.transform = `scale(${scale})`;
         const rect = canvas.getBoundingClientRect();
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         W = Math.floor(rect.width * dpr);
@@ -1149,7 +1124,6 @@
       resize();
       initParticles();
       window.addEventListener('resize', () => { resize(); initParticles(); });
-      if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { resize(); initParticles(); });
       if (window.gsap) {
         gsap.from('.gate-card', { opacity: 0, y: 30, scale: 0.96, duration: 1.1, ease: 'power3.out' });
         gsap.from('.gate-icon', { opacity: 0, scale: 0.5, duration: 0.8, delay: 0.15, ease: 'back.out(1.8)' });
