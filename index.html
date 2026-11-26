@@ -41,16 +41,35 @@
         linear-gradient(180deg, #0d0709 0%, var(--bg-deep) 45%, #140a0d 100%);
     }
 
-    .scene {
+    .viewport {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .app {
       position: relative;
+      width: 820px;
+      height: 760px;
+      transform-origin: center center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 52%, rgba(92, 28, 44, 0.55), transparent 68%),
+        radial-gradient(ellipse 40% 30% at 50% 80%, rgba(42, 70, 44, 0.18), transparent 70%),
+        linear-gradient(180deg, #0d0709 0%, #12090c 45%, #140a0d 100%);
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
       z-index: 2;
-      width: min(100vw, 820px);
-      height: min(100dvh, 100vh);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      padding-bottom: clamp(16px, 3vh, 36px);
+      padding-bottom: 32px;
       overflow: hidden;
     }
 
@@ -123,7 +142,7 @@
     .caption-decor span:last-child:not(.heart) { animation-delay: 0.8s; }
 
     .caption h1 {
-      font-size: clamp(1.6rem, 5.8vw, 4.2rem);
+      font-size: 3.4rem;
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -163,15 +182,15 @@
     }
 
     .vignette {
-      position: fixed;
+      position: absolute;
       inset: 0;
-      z-index: 1;
+      z-index: 3;
       pointer-events: none;
       background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 35%, rgba(8, 4, 5, 0.55) 100%);
     }
 
     .gate {
-      position: fixed;
+      position: absolute;
       inset: 0;
       z-index: 20;
       display: grid;
@@ -191,7 +210,7 @@
 
     .gate-card {
       text-align: center;
-      padding: clamp(28px, 5vw, 44px) clamp(24px, 5vw, 48px);
+      padding: 40px 44px;
       border-radius: 28px;
       background: linear-gradient(180deg, rgba(255, 236, 241, 0.08), rgba(255, 236, 241, 0.03));
       border: 1px solid rgba(242, 160, 179, 0.18);
@@ -211,7 +230,7 @@
     }
 
     .gate-title {
-      font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+      font-size: 2rem;
       font-weight: 400;
       letter-spacing: 0.06em;
       margin-bottom: 8px;
@@ -371,42 +390,45 @@
   </style>
 </head>
 <body>
-  <div class="gate" id="gate">
-    <div class="gate-card">
-      <div class="gate-icon" aria-hidden="true">🌸</div>
-      <button class="enter-btn" id="enterBtn" type="button" aria-label="Buka dan lihat mawar">
-        <svg class="heart-svg" viewBox="0 0 120 108" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="heartGrad" x1="20%" y1="10%" x2="80%" y2="90%">
-              <stop offset="0%" stop-color="#ff9ab0" />
-              <stop offset="55%" stop-color="#e25574" />
-              <stop offset="100%" stop-color="#b83858" />
-            </linearGradient>
-          </defs>
-          <path class="heart-shape" d="M60 96 C60 96 12 69 12 38 C12 20 25 10 39 10 C49 10 57 15 60 23 C63 15 71 10 81 10 C95 10 108 20 108 38 C108 69 60 96 60 96 Z"/>
-          <path class="heart-shine" d="M41 18 C31 18 20 25 20 39 C20 45 22 51 26 57 C23 49 24 41 29 34 C35 26 44 23 52 25 C49 20 45 18 41 18 Z"/>
-        </svg>
-        <span class="heart-text">open here</span>
-      </button>
+  <div class=\"viewport\" id=\"viewport\">
+    <div class=\"app\" id=\"app\">
+      <div class=\"scene\" id=\"scene\">
+        <canvas id=\"c\" aria-label=\"Animasi mawar yang mekar\"></canvas>
+        <div class=\"caption\">
+          <div class=\"caption-glow\" aria-hidden=\"true\"></div>
+          <div class=\"caption-decor\" aria-hidden=\"true\">
+            <span>✦</span><span class=\"heart\">❤</span><span>✦</span>
+          </div>
+          <h1 aria-label=\"Flowers For You\">
+            <span style=\"--i:0\">F</span><span style=\"--i:1\">l</span><span style=\"--i:2\">o</span><span style=\"--i:3\">w</span><span style=\"--i:4\">e</span><span style=\"--i:5\">r</span><span style=\"--i:6\">s</span><span class=\"space\" aria-hidden=\"true\"></span><span style=\"--i:8\">F</span><span style=\"--i:9\">o</span><span style=\"--i:10\">r</span><span class=\"space\" aria-hidden=\"true\"></span><span class=\"word-nowrap\"><span style=\"--i:12\">Y</span><span style=\"--i:13\">o</span><span style=\"--i:14\">u</span></span>
+          </h1>
+          <div class=\"caption-decor bottom\" aria-hidden=\"true\">
+            <span>✦</span><span class=\"heart\">❤</span><span>✦</span>
+          </div>
+        </div>
+      </div>
+      <div class=\"vignette\" aria-hidden=\"true\"></div>
+      <div class=\"gate\" id=\"gate\">
+        <div class=\"gate-card\">
+          <div class=\"gate-icon\" aria-hidden=\"true\">🌸</div>
+          <button class=\"enter-btn\" id=\"enterBtn\" type=\"button\" aria-label=\"Buka dan lihat mawar\">
+            <svg class=\"heart-svg\" viewBox=\"0 0 120 108\" aria-hidden=\"true\" focusable=\"false\">
+              <defs>
+                <linearGradient id=\"heartGrad\" x1=\"20%\" y1=\"10%\" x2=\"80%\" y2=\"90%\">
+                  <stop offset=\"0%\" stop-color=\"#ff9ab0\" />
+                  <stop offset=\"55%\" stop-color=\"#e25574\" />
+                  <stop offset=\"100%\" stop-color=\"#b83858\" />
+                </linearGradient>
+              </defs>
+              <path class=\"heart-shape\" d=\"M60 96 C60 96 12 69 12 38 C12 20 25 10 39 10 C49 10 57 15 60 23 C63 15 71 10 81 10 C95 10 108 20 108 38 C108 69 60 96 60 96 Z\"/>
+              <path class=\"heart-shine\" d=\"M41 18 C31 18 20 25 20 39 C20 45 22 51 26 57 C23 49 24 41 29 34 C35 26 44 23 52 25 C49 20 45 18 41 18 Z\"/>
+            </svg>
+            <span class=\"heart-text\">open here</span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
-
-  <div class="scene" id="scene">
-    <canvas id="c" aria-label="Animasi mawar yang mekar"></canvas>
-    <div class="caption">
-      <div class="caption-glow" aria-hidden="true"></div>
-      <div class="caption-decor" aria-hidden="true">
-        <span>✦</span><span class="heart">❤</span><span>✦</span>
-      </div>
-      <h1 aria-label="Flowers For You">
-        <span style="--i:0">F</span><span style="--i:1">l</span><span style="--i:2">o</span><span style="--i:3">w</span><span style="--i:4">e</span><span style="--i:5">r</span><span style="--i:6">s</span><span class="space" aria-hidden="true"></span><span style="--i:8">F</span><span style="--i:9">o</span><span style="--i:10">r</span><span class="space" aria-hidden="true"></span><span style="--i:12">Y</span><span style="--i:13">o</span><span style="--i:14">u</span>
-      </h1>
-      <div class="caption-decor bottom" aria-hidden="true">
-        <span>✦</span><span class="heart">❤</span><span>✦</span>
-      </div>
-    </div>
-  </div>
-  <div class="vignette" aria-hidden="true"></div>
 
   <audio id="bgMusic" loop preload="auto">
     <source src="shape-of-my-heart.mp3" type="audio/mpeg">
@@ -423,6 +445,7 @@
       const gate = document.getElementById('gate');
       const enterBtn = document.getElementById('enterBtn');
       const scene = document.getElementById('scene');
+      const app = document.getElementById('app');
 
       let W = 0, H = 0, dpr = 1;
       let t0 = 0;
@@ -440,6 +463,11 @@
       }
 
       function resize() {
+        const baseW = 820, baseH = 760;
+        const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+        const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        const scale = Math.min(vw / baseW, vh / baseH);
+        app.style.transform = `scale(${scale})`;
         const rect = canvas.getBoundingClientRect();
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         W = Math.floor(rect.width * dpr);
@@ -1121,6 +1149,7 @@
       resize();
       initParticles();
       window.addEventListener('resize', () => { resize(); initParticles(); });
+      if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { resize(); initParticles(); });
       if (window.gsap) {
         gsap.from('.gate-card', { opacity: 0, y: 30, scale: 0.96, duration: 1.1, ease: 'power3.out' });
         gsap.from('.gate-icon', { opacity: 0, scale: 0.5, duration: 0.8, delay: 0.15, ease: 'back.out(1.8)' });
