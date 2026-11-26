@@ -240,6 +240,8 @@
       transition: transform 0.28s cubic-bezier(.22,.61,.36,1), filter 0.28s ease;
       filter: drop-shadow(0 14px 28px rgba(201, 79, 109, 0.45));
       isolation: isolate;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
     }
 
     .enter-btn::after {
@@ -1108,9 +1110,18 @@
           gsap.fromTo('.caption h1 span:not(.space)', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.04, delay: 12, ease: 'back.out(1.4)', overwrite: 'auto', clearProps: 'opacity,transform' });
         } else {
           heartBurst();
-          gate.classList.add('hidden');
+          gate.style.transition = 'opacity 1.2s ease';
+          gate.style.opacity = '0';
+          setTimeout(() => gate.classList.add('hidden'), 1200);
           scene.classList.add('entered');
-          bloomProgress = 1;
+          const start = performance.now();
+          const dur = reduceMotion ? 0 : 11000;
+          const step = (now) => {
+            const p = dur === 0 ? 1 : Math.min((now - start) / dur, 1);
+            bloomProgress = p;
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
         }
       }
 
