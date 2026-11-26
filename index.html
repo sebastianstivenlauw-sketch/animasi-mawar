@@ -45,6 +45,7 @@
       position: relative;
       z-index: 2;
       width: min(100vw, 820px);
+      height: 100vh;
       height: 100dvh;
       display: flex;
       flex-direction: column;
@@ -371,40 +372,40 @@
   </style>
 </head>
 <body>
-  <div class=\"viewport\" id=\"viewport\">
-    <div class=\"app\" id=\"app\">
-      <div class=\"scene\" id=\"scene\">
-        <canvas id=\"c\" aria-label=\"Animasi mawar yang mekar\"></canvas>
-        <div class=\"caption\">
-          <div class=\"caption-glow\" aria-hidden=\"true\"></div>
-          <div class=\"caption-decor\" aria-hidden=\"true\">
-            <span>✦</span><span class=\"heart\">❤</span><span>✦</span>
+  <div class="viewport" id="viewport">
+    <div class="app" id="app">
+      <div class="scene" id="scene">
+        <canvas id="c" aria-label="Animasi mawar yang mekar"></canvas>
+        <div class="caption">
+          <div class="caption-glow" aria-hidden="true"></div>
+          <div class="caption-decor" aria-hidden="true">
+            <span>✦</span><span class="heart">❤</span><span>✦</span>
           </div>
-          <h1 aria-label=\"Flowers For You\">
-            <span style=\"--i:0\">F</span><span style=\"--i:1\">l</span><span style=\"--i:2\">o</span><span style=\"--i:3\">w</span><span style=\"--i:4\">e</span><span style=\"--i:5\">r</span><span style=\"--i:6\">s</span><span class=\"space\" aria-hidden=\"true\"></span><span style=\"--i:8\">F</span><span style=\"--i:9\">o</span><span style=\"--i:10\">r</span><span class=\"space\" aria-hidden=\"true\"></span><span class=\"word-nowrap\"><span style=\"--i:12\">Y</span><span style=\"--i:13\">o</span><span style=\"--i:14\">u</span></span>
+          <h1 aria-label="Flowers For You">
+            <span style="--i:0">F</span><span style="--i:1">l</span><span style="--i:2">o</span><span style="--i:3">w</span><span style="--i:4">e</span><span style="--i:5">r</span><span style="--i:6">s</span><span class="space" aria-hidden="true"></span><span style="--i:8">F</span><span style="--i:9">o</span><span style="--i:10">r</span><span class="space" aria-hidden="true"></span><span class="word-nowrap"><span style="--i:12">Y</span><span style="--i:13">o</span><span style="--i:14">u</span></span>
           </h1>
-          <div class=\"caption-decor bottom\" aria-hidden=\"true\">
-            <span>✦</span><span class=\"heart\">❤</span><span>✦</span>
+          <div class="caption-decor bottom" aria-hidden="true">
+            <span>✦</span><span class="heart">❤</span><span>✦</span>
           </div>
         </div>
       </div>
-      <div class=\"vignette\" aria-hidden=\"true\"></div>
-      <div class=\"gate\" id=\"gate\">
-        <div class=\"gate-card\">
-          <div class=\"gate-icon\" aria-hidden=\"true\">🌸</div>
-          <button class=\"enter-btn\" id=\"enterBtn\" type=\"button\" aria-label=\"Buka dan lihat mawar\">
-            <svg class=\"heart-svg\" viewBox=\"0 0 120 108\" aria-hidden=\"true\" focusable=\"false\">
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="gate" id="gate">
+        <div class="gate-card">
+          <div class="gate-icon" aria-hidden="true">🌸</div>
+          <button class="enter-btn" id="enterBtn" type="button" aria-label="Buka dan lihat mawar">
+            <svg class="heart-svg" viewBox="0 0 120 108" aria-hidden="true" focusable="false">
               <defs>
-                <linearGradient id=\"heartGrad\" x1=\"20%\" y1=\"10%\" x2=\"80%\" y2=\"90%\">
-                  <stop offset=\"0%\" stop-color=\"#ff9ab0\" />
-                  <stop offset=\"55%\" stop-color=\"#e25574\" />
-                  <stop offset=\"100%\" stop-color=\"#b83858\" />
+                <linearGradient id="heartGrad" x1="20%" y1="10%" x2="80%" y2="90%">
+                  <stop offset="0%" stop-color="#ff9ab0" />
+                  <stop offset="55%" stop-color="#e25574" />
+                  <stop offset="100%" stop-color="#b83858" />
                 </linearGradient>
               </defs>
-              <path class=\"heart-shape\" d=\"M60 96 C60 96 12 69 12 38 C12 20 25 10 39 10 C49 10 57 15 60 23 C63 15 71 10 81 10 C95 10 108 20 108 38 C108 69 60 96 60 96 Z\"/>
-              <path class=\"heart-shine\" d=\"M41 18 C31 18 20 25 20 39 C20 45 22 51 26 57 C23 49 24 41 29 34 C35 26 44 23 52 25 C49 20 45 18 41 18 Z\"/>
+              <path class="heart-shape" d="M60 96 C60 96 12 69 12 38 C12 20 25 10 39 10 C49 10 57 15 60 23 C63 15 71 10 81 10 C95 10 108 20 108 38 C108 69 60 96 60 96 Z"/>
+              <path class="heart-shine" d="M41 18 C31 18 20 25 20 39 C20 45 22 51 26 57 C23 49 24 41 29 34 C35 26 44 23 52 25 C49 20 45 18 41 18 Z"/>
             </svg>
-            <span class=\"heart-text\">open here</span>
+            <span class="heart-text">open here</span>
           </button>
         </div>
       </div>
